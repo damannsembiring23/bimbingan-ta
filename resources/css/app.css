@@ -1,0 +1,153 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../vendor/livewire/livewire/src/**/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../../app/**/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@theme {
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji';
+    /* Huruf judul website publik (dimuat dari fonts.bunny.net di layout publik). */
+    --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+}
+
+[x-cloak] {
+    display: none !important;
+}
+
+@layer components {
+    /* Tailwind v4 tidak bisa @apply kelas buatan sendiri, jadi dasar tombol ditulis lewat selektor gabungan. */
+    .btn,
+    .btn-primary,
+    .btn-secondary,
+    .btn-danger {
+        @apply inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-lg px-3.5 py-2 text-sm font-medium transition focus:ring-2 focus:ring-offset-1 focus:outline-none disabled:cursor-not-allowed disabled:opacity-50;
+    }
+    .btn-primary {
+        @apply bg-indigo-700 text-white hover:bg-indigo-800 focus:ring-indigo-600;
+    }
+    .btn-secondary {
+        @apply border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 focus:ring-slate-400;
+    }
+    .btn-danger {
+        @apply bg-rose-600 text-white hover:bg-rose-700 focus:ring-rose-500;
+    }
+    .btn-sm {
+        @apply px-2.5 py-1 text-xs;
+    }
+    .input {
+        @apply block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 shadow-sm placeholder:text-slate-400 focus:border-indigo-600 focus:outline-none focus:ring-1 focus:ring-indigo-600 disabled:bg-slate-100;
+    }
+    .label {
+        @apply mb-1 block text-sm font-medium text-slate-700;
+    }
+    .error {
+        @apply mt-1 text-xs text-rose-600;
+    }
+    .card {
+        @apply rounded-xl border border-slate-200 bg-white shadow-sm;
+    }
+    .card-body {
+        @apply p-5;
+    }
+    .table-base {
+        @apply min-w-full divide-y divide-slate-200 text-sm;
+    }
+    .table-base thead th {
+        @apply bg-slate-50 px-3 py-2.5 text-left text-xs font-semibold uppercase tracking-wide text-slate-500;
+    }
+    .table-base tbody td {
+        @apply px-3 py-2.5 align-top text-slate-700;
+    }
+    .table-base tbody tr {
+        @apply hover:bg-slate-50;
+    }
+    .badge {
+        @apply inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium;
+    }
+    .tab {
+        @apply border-b-2 px-3 py-2 text-sm font-medium;
+    }
+    .tab-active {
+        @apply border-indigo-700 text-indigo-800;
+    }
+    .tab-inactive {
+        @apply border-transparent text-slate-500 hover:text-slate-700;
+    }
+}
+
+@layer components {
+    /* Kode (No. RM, No. antrean, batch) tidak boleh terpotong ke baris baru. */
+    .font-mono {
+        white-space: nowrap;
+    }
+
+    /* Di layar HP, sel tabel tidak dipatahkan; tabel digeser ke samping di dalam kartunya. */
+    @media (max-width: 767px) {
+        .table-base :where(th, td) {
+            white-space: nowrap;
+        }
+    }
+
+    /* Target sentuh minimal 40px untuk tombol di layar sentuh. */
+    @media (pointer: coarse) {
+        .btn,
+        .btn-primary,
+        .btn-secondary,
+        .btn-danger {
+            min-height: 2.5rem;
+        }
+    }
+
+    /* Isi grid (kartu) boleh menyempit; tabel lebar digeser di dalam kartunya, bukan melebarkan halaman. */
+    .grid > *,
+    .card {
+        min-width: 0;
+    }
+}
+
+/* Indikator memuat: Livewire memberi atribut data-loading pada tombol/form yang sedang diproses. */
+button[data-loading],
+a[data-loading],
+form[data-loading] button[type='submit'] {
+    position: relative;
+    pointer-events: none;
+    cursor: wait;
+    color: transparent !important;
+}
+button[data-loading] > *,
+form[data-loading] button[type='submit'] > * {
+    visibility: hidden;
+}
+button[data-loading]::after,
+form[data-loading] button[type='submit']::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: 1rem;
+    height: 1rem;
+    border-radius: 9999px;
+    border: 2px solid currentColor;
+    border-color: #3730a3 transparent #3730a3 #3730a3;
+    animation: spin 0.7s linear infinite;
+}
+.btn-primary[data-loading]::after,
+.btn-danger[data-loading]::after,
+form[data-loading] .btn-primary[type='submit']::after,
+form[data-loading] .btn-danger[type='submit']::after {
+    border-color: #fff transparent #fff #fff;
+}
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* Fokus keyboard selalu terlihat (lapisan base, jadi utilitas seperti focus-visible:outline-none tetap bisa menimpanya). */
+@layer base {
+    :focus-visible {
+        outline: 2px solid #3730a3;
+        outline-offset: 2px;
+    }
+}

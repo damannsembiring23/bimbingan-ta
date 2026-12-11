@@ -1,0 +1,13 @@
+{
+    "Showing": "Menampilkan",
+    "to": "sampai",
+    "of": "dari",
+    "results": "data",
+    "Previous": "Sebelumnya",
+    "Next": "Berikutnya",
+    "Pagination Navigation": "Navigasi halaman",
+    "Go to page :page": "Ke halaman :page",
+    "The provided password was incorrect.": "Kata sandi yang dimasukkan salah.",
+    "The provided two factor authentication code was invalid.": "Kode autentikator tidak valid atau sudah pernah dipakai. Tunggu kode berikutnya muncul di aplikasi, lalu coba lagi.",
+    "The provided two factor recovery code was invalid.": "Kode pemulihan tidak valid."
+}

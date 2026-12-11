@@ -1,0 +1,9 @@
+# Hanya halaman website publik yang boleh diindeks. Aplikasi SIAKAD (data mahasiswa) tidak.
+User-agent: *
+Allow: /$
+Allow: /program-studi
+Allow: /pengumuman
+Allow: /verifikasi-ijazah
+Disallow: /
+
+Sitemap: /sitemap.xml
